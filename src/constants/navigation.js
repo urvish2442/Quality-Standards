@@ -29,6 +29,12 @@ export const CALCULATOR_TABS = [
     href: "/calculator?tab=weight",
     icon: "weight",
   },
+  {
+    id: "thread-diameter",
+    label: "Thread Dia",
+    href: "/calculator?tab=thread-diameter",
+    icon: "thread",
+  },
 ];
 
 export const NAV_ITEMS = [

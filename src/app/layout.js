@@ -1,5 +1,6 @@
 import { Manrope, Sora } from "next/font/google";
 import ThemeProvider from "@/providers/ThemeProvider";
+import StoreProvider from "@/providers/StoreProvider";
 import ServiceWorkerGuard from "@/providers/ServiceWorkerGuard";
 import "./globals.css";
 
@@ -94,8 +95,10 @@ const RootLayout = ({ children }) => {
         className={`${manrope.variable} ${sora.variable} font-sans antialiased`}
       >
         <ThemeProvider>
-          <ServiceWorkerGuard />
-          {children}
+          <StoreProvider>
+            <ServiceWorkerGuard />
+            {children}
+          </StoreProvider>
         </ThemeProvider>
       </body>
     </html>
