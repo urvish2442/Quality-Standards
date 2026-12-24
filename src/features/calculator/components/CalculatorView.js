@@ -25,9 +25,9 @@ const CalculatorView = () => {
   const ActivePanel = PANEL_MAP[activeTab] ?? Converter;
 
   return (
-    <div className="flex w-full flex-col gap-6">
+    <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-6">
       <div
-        className="border-border bg-surface inline-flex w-full max-w-4xl overflow-x-auto rounded-2xl border p-1 shadow-(--card-shadow)"
+        className="border-border bg-surface grid w-full max-w-4xl grid-cols-3 gap-1 rounded-2xl border p-1 shadow-(--card-shadow) sm:flex sm:gap-0"
         role="tablist"
         aria-label="Calculator sections"
       >
@@ -40,7 +40,7 @@ const CalculatorView = () => {
               href={tab.href}
               role="tab"
               aria-selected={isActive}
-              className={`flex-1 rounded-xl px-3 py-2.5 text-center text-sm font-semibold whitespace-nowrap transition sm:px-4 ${
+              className={`flex items-center justify-center rounded-xl px-2 py-2 text-center text-xs font-semibold whitespace-nowrap transition sm:flex-1 sm:px-4 sm:py-2.5 sm:text-sm ${
                 isActive
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted hover:bg-primary-soft hover:text-foreground"
@@ -52,7 +52,7 @@ const CalculatorView = () => {
         })}
       </div>
 
-      <div role="tabpanel">
+      <div className="w-full min-w-0" role="tabpanel">
         <ActivePanel />
       </div>
     </div>

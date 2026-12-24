@@ -12,8 +12,8 @@ const ThreadDiameterTypeCard = ({
   onSave,
 }) => {
   return (
-    <section className="border-border bg-surface rounded-2xl border p-5 shadow-(--card-shadow) sm:p-6">
-      <fieldset>
+    <section className="border-border bg-surface w-full min-w-0 rounded-2xl border p-4 shadow-(--card-shadow) sm:p-6">
+      <fieldset className="min-w-0">
         <legend className="font-(family-name:--font-sora) text-base font-semibold">
           1. Thread Type &amp; Name
         </legend>
@@ -25,7 +25,7 @@ const ThreadDiameterTypeCard = ({
           >
             Thread / Part Name
           </label>
-          <div className="flex flex-wrap gap-2 sm:flex-nowrap">
+          <div className="flex items-center gap-2">
             <input
               id="thread-name-input"
               type="text"
@@ -70,7 +70,7 @@ const ThreadDiameterTypeCard = ({
             return (
               <label
                 key={option.id}
-                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                className={`flex min-w-0 cursor-pointer items-start gap-3 rounded-xl border p-3 transition sm:p-4 ${
                   isSelected
                     ? "border-primary bg-primary-soft/50 text-foreground"
                     : "border-border bg-background text-muted hover:bg-primary-soft/30 hover:text-foreground"

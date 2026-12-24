@@ -40,11 +40,13 @@ const ResultRow = ({ label, valueText, tone = "default" }) => {
 
   return (
     <div
-      className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 ${styles.container}`}
+      className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 sm:px-3.5 ${styles.container}`}
     >
-      <span className={`text-xs sm:text-sm ${styles.label}`}>{label}</span>
+      <span className={`min-w-0 text-xs sm:text-sm ${styles.label}`}>
+        {label}
+      </span>
       <span
-        className={`text-right font-mono text-sm font-semibold ${styles.value}`}
+        className={`shrink-0 text-right font-mono text-sm font-semibold whitespace-nowrap ${styles.value}`}
       >
         {valueText}
       </span>
@@ -95,7 +97,7 @@ const ThreadDiameterResults = ({
     isInch ? `${formatHeightInch(inchValue)} in` : `${formatMm(mmValue)} mm`;
 
   return (
-    <section className="border-border bg-surface flex h-full flex-col rounded-2xl border p-5 shadow-(--card-shadow) sm:p-6">
+    <section className="border-border bg-surface flex h-full w-full min-w-0 flex-col rounded-2xl border p-4 shadow-(--card-shadow) sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-(family-name:--font-sora) text-base font-semibold">
           4. Results

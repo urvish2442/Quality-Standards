@@ -24,13 +24,13 @@ const ThreadDiameterObserved = ({
   const heightWarning = getThreadHeightWarning(observed.threadHeightInch);
 
   return (
-    <section className="border-border bg-surface rounded-2xl border p-5 shadow-(--card-shadow) sm:p-6">
+    <section className="border-border bg-surface w-full min-w-0 rounded-2xl border p-4 shadow-(--card-shadow) sm:p-6">
       <h3 className="font-(family-name:--font-sora) text-base font-semibold">
         3. Observed Measurements
       </h3>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <label className="block">
+        <label className="block min-w-0">
           <span className="mb-1 block text-sm font-medium">
             {diameterLabel}
           </span>
@@ -55,7 +55,7 @@ const ThreadDiameterObserved = ({
           ) : null}
         </label>
 
-        <label className="block">
+        <label className="block min-w-0">
           <span className="mb-1 block text-sm font-medium">
             Observed Thread Height (Inch)
           </span>

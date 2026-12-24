@@ -84,7 +84,7 @@ const SpecGroupRows = ({
           key={`${field.key}-${row.bound}`}
           className={`border-border/70 border-t align-middle ${rowClass}`}
         >
-          <td className="px-3 py-2.5 text-sm font-medium whitespace-nowrap">
+          <td className="px-2 py-2 text-xs font-medium whitespace-nowrap sm:px-3 sm:py-2.5 sm:text-sm">
             <span className="inline-flex items-center gap-1.5">
               <span>{row.label}</span>
               {isRequired && index === 0 ? (
@@ -97,7 +97,7 @@ const SpecGroupRows = ({
             </span>
           </td>
 
-          <td className="min-w-[130px] px-3 py-2">
+          <td className="min-w-[104px] px-2 py-1.5 sm:min-w-[130px] sm:px-3 sm:py-2">
             <NumberInput
               step="any"
               value={row.value}
@@ -107,7 +107,7 @@ const SpecGroupRows = ({
               aria-label={`${field.label} ${row.bound === "max" ? "maximum" : "minimum"}`}
               aria-invalid={Boolean(row.error || rangeError)}
               placeholder={row.placeholder}
-              className={`bg-background h-10 w-full rounded-lg border px-2.5 font-mono text-sm transition outline-none ${
+              className={`bg-background h-10 w-full rounded-lg border px-2 font-mono text-sm transition outline-none sm:px-2.5 ${
                 row.error || rangeError
                   ? "border-error focus:border-error"
                   : "border-border focus:border-primary"
@@ -120,14 +120,14 @@ const SpecGroupRows = ({
             ) : null}
           </td>
 
-          <td className="text-foreground px-3 py-2.5 font-mono text-xs whitespace-nowrap sm:text-sm">
+          <td className="text-foreground px-2 py-2 font-mono text-xs whitespace-nowrap sm:px-3 sm:py-2.5 sm:text-sm">
             {formatOpposite(row.converted)}
           </td>
 
           {index === 0 ? (
             <td
               rowSpan={2}
-              className="border-border/70 text-primary border-l px-3 py-2.5 text-center font-mono text-xs font-semibold whitespace-nowrap sm:text-sm"
+              className="border-border/70 text-primary border-l px-2 py-2 text-center font-mono text-xs font-semibold whitespace-nowrap sm:px-3 sm:py-2.5 sm:text-sm"
             >
               {formatNominalTol(nomTol)}
             </td>
@@ -191,9 +191,9 @@ const ThreadDiameterSpecs = ({
       : "Optional";
 
   return (
-    <section className="border-border bg-surface rounded-2xl border p-5 shadow-(--card-shadow) sm:p-6">
+    <section className="border-border bg-surface w-full min-w-0 rounded-2xl border p-4 shadow-(--card-shadow) sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h3 className="font-(family-name:--font-sora) text-base font-semibold">
             2. Thread Specifications
           </h3>
@@ -209,18 +209,20 @@ const ThreadDiameterSpecs = ({
         />
       </div>
 
-      <div className="border-border mt-4 overflow-x-auto rounded-xl border">
+      <div className="border-border mt-4 w-full min-w-0 overflow-x-auto rounded-xl border">
         <table className="w-full border-collapse text-left">
-          <thead className="bg-background text-muted text-xs font-semibold tracking-[0.06em] uppercase">
+          <thead className="bg-background text-muted text-[11px] font-semibold tracking-[0.05em] uppercase sm:text-xs">
             <tr>
-              <th className="px-3 py-2.5 whitespace-nowrap">Parameter</th>
-              <th className="px-3 py-2.5 whitespace-nowrap">
+              <th className="px-2 py-2 whitespace-nowrap sm:px-3 sm:py-2.5">
+                Parameter
+              </th>
+              <th className="px-2 py-2 whitespace-nowrap sm:px-3 sm:py-2.5">
                 Input ({inputUnitLabel})
               </th>
-              <th className="px-3 py-2.5 whitespace-nowrap">
-                Converted ({convertedUnitLabel})
+              <th className="px-2 py-2 whitespace-nowrap sm:px-3 sm:py-2.5">
+                Conv. ({convertedUnitLabel})
               </th>
-              <th className="border-border/70 border-l px-3 py-2.5 text-center whitespace-nowrap">
+              <th className="border-border/70 border-l px-2 py-2 text-center whitespace-nowrap sm:px-3 sm:py-2.5">
                 Nominal ± Tol ({convertedUnitLabel})
               </th>
             </tr>
@@ -240,20 +242,20 @@ const ThreadDiameterSpecs = ({
             ))}
 
             <tr className="border-border/70 bg-background/40 border-t align-middle">
-              <td className="px-3 py-2.5 text-sm font-semibold whitespace-nowrap">
+              <td className="px-2 py-2 text-xs font-semibold whitespace-nowrap sm:px-3 sm:py-2.5 sm:text-sm">
                 Thread Height
               </td>
-              <td className="text-foreground px-3 py-2.5 font-mono text-xs whitespace-nowrap sm:text-sm">
+              <td className="text-foreground px-2 py-2 font-mono text-xs whitespace-nowrap sm:px-3 sm:py-2.5 sm:text-sm">
                 {threadHeightSpec
                   ? `${threadHeightSpec.nominalInput.toFixed(inputPrecision)} ${inputUnitLabel}`
                   : "—"}
               </td>
-              <td className="text-foreground px-3 py-2.5 font-mono text-xs whitespace-nowrap sm:text-sm">
+              <td className="text-foreground px-2 py-2 font-mono text-xs whitespace-nowrap sm:px-3 sm:py-2.5 sm:text-sm">
                 {threadHeightSpec
                   ? `${threadHeightSpec.nominalConverted.toFixed(convertedPrecision)} ${convertedUnitLabel}`
                   : "—"}
               </td>
-              <td className="border-border/70 text-primary border-l px-3 py-2.5 text-center font-mono text-xs font-semibold whitespace-nowrap sm:text-sm">
+              <td className="border-border/70 text-primary border-l px-2 py-2 text-center font-mono text-xs font-semibold whitespace-nowrap sm:px-3 sm:py-2.5 sm:text-sm">
                 {threadHeightSpec
                   ? `${threadHeightSpec.nominalConverted.toFixed(convertedPrecision)} ${convertedUnitLabel}`
                   : "—"}

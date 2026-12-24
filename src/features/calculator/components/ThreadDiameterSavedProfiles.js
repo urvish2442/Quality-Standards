@@ -48,12 +48,12 @@ const ThreadDiameterSavedProfiles = ({
   }
 
   return (
-    <section className="border-border bg-surface rounded-2xl border shadow-(--card-shadow)">
+    <section className="border-border bg-surface w-full min-w-0 rounded-2xl border shadow-(--card-shadow)">
       <button
         type="button"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="hover:bg-primary-soft/20 flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left transition sm:px-6"
+        className="hover:bg-primary-soft/20 flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition sm:px-6 sm:py-4"
       >
         <div className="flex items-center gap-2.5">
           <FolderOpen
@@ -76,7 +76,7 @@ const ThreadDiameterSavedProfiles = ({
       </button>
 
       {isOpen ? (
-        <div className="border-border border-t px-5 pt-4 pb-5 sm:px-6">
+        <div className="border-border border-t px-4 pt-3 pb-4 sm:px-6 sm:pt-4 sm:pb-5">
           {profiles.length >= 4 ? (
             <div className="relative mb-3">
               <Search

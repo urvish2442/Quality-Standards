@@ -194,12 +194,12 @@ const ThreadDiameterCalculator = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="border-border bg-surface rounded-2xl border p-5 shadow-(--card-shadow) sm:p-6">
+    <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-6">
+      <section className="border-border bg-surface rounded-2xl border p-4 shadow-(--card-shadow) sm:p-6">
         <p className="bg-primary-soft text-primary mb-2 inline-flex rounded-full px-3 py-1 text-xs font-semibold tracking-[0.14em] uppercase">
           Thread Diameter Calculator
         </p>
-        <h2 className="font-(family-name:--font-sora) text-2xl font-semibold tracking-tight">
+        <h2 className="font-(family-name:--font-sora) text-xl font-semibold tracking-tight sm:text-2xl">
           External &amp; internal thread diameter inspection
         </h2>
         <p className="text-muted mt-2 max-w-3xl text-sm">
@@ -215,9 +215,9 @@ const ThreadDiameterCalculator = () => {
         onDelete={handleDeleteProfile}
       />
 
-      <form onSubmit={handleCalculate} noValidate>
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="flex flex-col gap-6 lg:col-span-7">
+      <form onSubmit={handleCalculate} noValidate className="w-full min-w-0">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-6 lg:col-span-7">
             <ThreadDiameterTypeCard
               threadName={threadName}
               threadType={threadType}
@@ -243,7 +243,7 @@ const ThreadDiameterCalculator = () => {
               onObservedChange={handleObservedChange}
             />
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex gap-3">
               <button
                 type="submit"
                 className="bg-primary text-primary-foreground h-11 flex-1 cursor-pointer rounded-xl px-6 text-sm font-semibold shadow-sm transition hover:opacity-90 active:scale-[0.99] sm:flex-none"
@@ -260,7 +260,7 @@ const ThreadDiameterCalculator = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <ThreadDiameterResults
               result={result}
               errors={errors}
